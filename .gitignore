@@ -33,3 +33,6 @@ camera_views_debug/*
 docs/*
 *.xml.bak
 .vscode
+
+# Local reinforcement learning outputs
+/runs/

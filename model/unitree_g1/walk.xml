@@ -1,0 +1,19 @@
+<mujoco model="Unitree G1 walk">
+  <include file="g1.xml"/>
+  <option timestep="0.004" iterations="15"/>
+  <visual>
+    <global offwidth="960" offheight="540"/>
+    <headlight ambient=".42 .42 .46" diffuse=".55 .55 .55"/>
+    <rgba haze=".56 .69 .79 1"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".18 .33 .55" rgb2=".56 .69 .79" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".23 .29 .36" rgb2=".29 .36 .44"
+             width="512" height="512" mark="edge" markrgb=".39 .45 .51"/>
+    <material name="floor" texture="grid" texrepeat="1 1" texuniform="true"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -2 4" dir="0 .4 -1" type="directional"/>
+    <geom name="ground" type="plane" size="0 0 .1" material="floor"/>
+  </worldbody>
+</mujoco>

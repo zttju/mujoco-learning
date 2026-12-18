@@ -1,5 +1,12 @@
 # mujoco-learning
 
+## 人形机器人双足步行（CPU 强化学习）
+
+[宇树 G1 训练与回放](humanoid_walk/G1.md) 使用 29 自由度 G1 和独立的 PPO 策略。激活环境后运行 `python -m humanoid_walk.evaluate --robot g1 --render --episodes 1` 即可观看。
+
+[训练与回放教程](humanoid_walk/README.md) 提供三维人形模型、PPO 训练、断点续训和步态评估。
+在项目根目录激活环境后，运行 `python -m humanoid_walk.evaluate --render --episodes 1` 即可观看附带的策略。
+
 ## Installation
 
 ### 1. System dependencies (Ubuntu / WSL2)

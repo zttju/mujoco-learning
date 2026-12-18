@@ -1,0 +1,95 @@
+<mujoco model="Biped">
+  <compiler angle="radian"/>
+  <option timestep="0.004" integrator="implicitfast" iterations="15"/>
+  <visual>
+    <global offwidth="960" offheight="540"/>
+    <headlight ambient=".42 .42 .46" diffuse=".55 .55 .55"/>
+    <rgba haze=".56 .69 .79 1"/>
+  </visual>
+  <default>
+    <joint armature=".035" damping=".5"/>
+    <!-- Only foot/ground and other body/ground contacts. -->
+    <geom contype="2" conaffinity="1" friction="1 .005 .0001" solref=".012 1" rgba=".87 .91 .95 1"/>
+    <position kp="520" kv="26" forcerange="-95 95" inheritrange="1"/>
+    <default class="trim">
+      <geom rgba=".12 .18 .27 1"/>
+    </default>
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".18 .33 .55" rgb2=".56 .69 .79" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".23 .29 .36" rgb2=".29 .36 .44"
+             width="512" height="512" mark="edge" markrgb=".39 .45 .51"/>
+    <material name="floor" texture="grid" texrepeat="1 1" texuniform="true"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -2 4" dir="0 .4 -1" type="directional"/>
+    <geom name="ground" type="plane" size="0 0 .1" material="floor" contype="1" conaffinity="2"/>
+    <body name="pelvis" pos="0 0 .708">
+      <freejoint/>
+      <geom class="trim" type="box" size=".074 .122 .057" mass="4"/>
+      <geom type="box" pos="0 0 .215" size=".082 .135 .14" mass="8"/>
+      <geom type="box" pos=".083 0 .26" size=".004 .07 .018" mass=".02" rgba=".09 .69 .77 1"/>
+      <geom type="capsule" size=".051" fromto="0 0 .34 0 0 .41" mass=".5"/>
+      <geom type="sphere" pos="0 0 .46" size=".089" mass="1.5"/>
+      <geom class="trim" type="box" pos=".065 0 .47" size=".025 .065 .026" mass=".1"/>
+      <body name="left_thigh" pos="0 0.082 0">
+        <joint name="left_hip_yaw" axis="0 0 1" range="-.6 .6"/>
+        <joint name="left_hip_roll" axis="1 0 0" range="-.65 .65"/>
+        <joint name="left_hip_pitch" axis="0 1 0" range="-1.5 1"/>
+        <geom type="capsule" size=".058" fromto="0 0 -.04 0 0 -.295" mass="3.2"/>
+        <body name="left_shin" pos="0 0 -.34">
+          <joint name="left_knee" axis="0 1 0" range="0 2.2"/>
+          <geom type="sphere" size=".057" mass=".38" rgba=".08 .62 .71 1"/>
+          <geom type="capsule" size=".046" fromto="0 0 -.054 0 0 -.293" mass="1.8"/>
+          <body name="left_foot" pos="0 0 -.34">
+            <joint name="left_ankle_pitch" axis="0 1 0" range="-.95 .7"/>
+            <joint name="left_ankle_roll" axis="1 0 0" range="-.6 .6"/>
+            <geom class="trim" name="left_sole" type="box" pos=".022 0 -.04" size=".135 .066 .028" mass=".85"/>
+          </body>
+        </body>
+      </body>
+      <body name="right_thigh" pos="0 -0.082 0">
+        <joint name="right_hip_yaw" axis="0 0 1" range="-.6 .6"/>
+        <joint name="right_hip_roll" axis="1 0 0" range="-.65 .65"/>
+        <joint name="right_hip_pitch" axis="0 1 0" range="-1.5 1"/>
+        <geom type="capsule" size=".058" fromto="0 0 -.04 0 0 -.295" mass="3.2"/>
+        <body name="right_shin" pos="0 0 -.34">
+          <joint name="right_knee" axis="0 1 0" range="0 2.2"/>
+          <geom type="sphere" size=".057" mass=".38" rgba=".98 .5 .18 1"/>
+          <geom type="capsule" size=".046" fromto="0 0 -.054 0 0 -.293" mass="1.8"/>
+          <body name="right_foot" pos="0 0 -.34">
+            <joint name="right_ankle_pitch" axis="0 1 0" range="-.95 .7"/>
+            <joint name="right_ankle_roll" axis="1 0 0" range="-.6 .6"/>
+            <geom class="trim" name="right_sole" type="box" pos=".022 0 -.04" size=".135 .066 .028" mass=".85"/>
+          </body>
+        </body>
+      </body>
+      <body name="left_arm" pos="0 0.19 .303">
+        <joint name="left_shoulder" axis="0 1 0" range="-1.5 1.5"/>
+        <geom type="capsule" size=".042" fromto="0 0 0 0 0 -.24" mass="1"/>
+        <geom class="trim" type="capsule" size=".036" fromto="0 0 -.24 .123 0 -.424" mass=".7"/>
+      </body>
+      <body name="right_arm" pos="0 -0.19 .303">
+        <joint name="right_shoulder" axis="0 1 0" range="-1.5 1.5"/>
+        <geom type="capsule" size=".042" fromto="0 0 0 0 0 -.24" mass="1"/>
+        <geom class="trim" type="capsule" size=".036" fromto="0 0 -.24 .123 0 -.424" mass=".7"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="left_hip_yaw"/>
+    <position joint="left_hip_roll"/>
+    <position joint="left_hip_pitch"/>
+    <position joint="left_knee"/>
+    <position joint="left_ankle_pitch"/>
+    <position joint="left_ankle_roll"/>
+    <position joint="right_hip_yaw"/>
+    <position joint="right_hip_roll"/>
+    <position joint="right_hip_pitch"/>
+    <position joint="right_knee"/>
+    <position joint="right_ankle_pitch"/>
+    <position joint="right_ankle_roll"/>
+    <position joint="left_shoulder" kp="60" kv="5" forcerange="-20 20"/>
+    <position joint="right_shoulder" kp="60" kv="5" forcerange="-20 20"/>
+  </actuator>
+</mujoco>
