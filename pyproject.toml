@@ -61,6 +61,15 @@ eigenpy = [
 [tool.uv]
 # Cross-platform: no special environment markers needed.
 # `uv sync` resolves dependencies for the current OS/architecture automatically.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchcodec = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
 
 [tool.uv.pip-compile]
 # Allow platform-specific resolution via markers in dependencies if needed.
